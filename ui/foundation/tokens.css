@@ -1,0 +1,106 @@
+/* J.A.R.V.I.S. shared design tokens — Design Bible V4, Phase 1 foundation.
+ *
+ * Precedence (Brand Guidelines p.10): existing Standby identity → approved Command Centre styling →
+ * V4 explicit corrections → proposed tokens (JARVIS_Design_Tokens.json).
+ *
+ * Everything here is namespaced --j-* so the approved Ambient Standby (which uses its own --bg/--ink/...
+ * variables in desktop.html) is untouched. Active workspaces must use these tokens only; no interface
+ * defines its own colours, type scale, spacing, glass or motion.
+ */
+:root{
+  /* ---- typography: the application's existing families (resolved from desktop.html, not the PDF specimen font) */
+  --j-font-head: 'Space Grotesk', system-ui, sans-serif;      /* brand wordmark, titles, metrics */
+  --j-font-body: 'Plus Jakarta Sans', system-ui, sans-serif;  /* reading text */
+  --j-font-mono: 'JetBrains Mono', ui-monospace, monospace;   /* labels, utility, status */
+
+  --j-fs-title: 22px;   --j-fw-title: 500;  --j-ls-title: .16em;   /* centred workspace title (22–24) */
+  --j-fs-heading: 16px; --j-fw-heading: 600;                         /* panel heading (16–18) */
+  --j-fs-body: 14px;    --j-fw-body: 400;   --j-lh-body: 1.55;       /* body (14–16) */
+  --j-fs-meta: 12.5px;  --j-lh-meta: 1.45;                           /* secondary / metadata (12–13) */
+  --j-fs-utility: 11.5px; --j-ls-utility: .04em;                     /* utility / status (11–12) */
+  --j-fs-label: 10.5px; --j-ls-label: .12em;                         /* uppercase eyebrow labels (existing standby style) */
+  --j-fs-metric: 32px;  --j-fw-metric: 400;                          /* metric / clock (28–36) */
+
+  /* ---- background (approved) */
+  --j-bg-base: #000000;
+  --j-bg-transition: #001218;
+  --j-bg-peripheral: #00303D;
+  --j-bg-glow: #00677D;
+
+  /* ---- text */
+  --j-text: #E6F6FF;            /* owner decision 27 Nov: Standby's white — continuity with Standby, 16.8:1 on glass (guideline #E6EDF7 was 15.8:1) */
+  --j-text-2: #94A3B8;
+  --j-text-3: #7D90A3;          /* quiet labels: 5.3:1 or better on glass (WCAG AA) */
+  --j-outline-accent: #64D8F2;
+
+  /* ---- semantic status (information, not decoration; never colour alone) */
+  --j-ok: #4CD6AC;
+  --j-warn: #FFB14A;
+  --j-crit: #FF5252;
+  --j-unknown: #94A3B8;
+
+  /* ---- functional accent (set per foreground task by [data-j-task]; default = conversation) */
+  --j-acc-1: #4598FF; --j-acc-2: #64D8F2; --j-acc-3: #8B7CEB;
+
+  /* ---- spacing & geometry (Command Centre proportions) */
+  --j-gap: 24px;          /* base panel gap */
+  --j-gap-h: 28px;        /* horizontal layout gap (24–32) */
+  --j-gap-s: 12px;        /* within a panel */
+  --j-gap-xs: 6px;
+  --j-pad: 18px;          /* panel padding (16–20) */
+  --j-radius: 12px;       /* panels (10–12) */
+  --j-radius-s: 8px;      /* rows, chips, inner controls */
+  --j-radius-pill: 999px;
+  --j-border-w: 1px;
+  --j-border: rgba(100,216,242,.14);
+  --j-border-strong: rgba(100,216,242,.28);
+  --j-divider: rgba(148,163,184,.16);
+
+  /* ---- glass & lighting */
+  --j-glass: linear-gradient(180deg, rgba(0,103,125,.10), rgba(0,48,61,.06));  /* 4–12% translucent surface */
+  --j-glass-solid: #06151B;                                                    /* opaque fallback when blur is unavailable */
+  --j-blur: 20px;                                                              /* 16–28 */
+  --j-glow: rgba(0,103,125,.12);           /* local glow 8–18% */
+  --j-glow-active: rgba(100,216,242,.20);  /* active 15–25% */
+  --j-glow-spread: 60px;                   /* 40–100 */
+  --j-elev-1: 0 1px 0 rgba(255,255,255,.03) inset, 0 8px 24px rgba(0,0,0,.35);
+  --j-elev-2: 0 1px 0 rgba(255,255,255,.04) inset, 0 14px 40px rgba(0,0,0,.45), 0 0 var(--j-glow-spread) var(--j-glow);
+  --j-elev-active: 0 1px 0 rgba(255,255,255,.05) inset, 0 14px 40px rgba(0,0,0,.45), 0 0 var(--j-glow-spread) var(--j-glow-active);
+  --j-edge-light: radial-gradient(120% 80% at 50% 120%, rgba(0,103,125,.18), transparent 60%);  /* subtle bottom edge illumination */
+
+  /* ---- icons (outline, rounded caps; existing svg.i family) */
+  --j-icon-utility: 16px; --j-icon-heading: 20px; --j-icon-feature: 24px; --j-icon-stroke: 1.5;
+
+  /* ---- motion */
+  --j-ease: cubic-bezier(.2,.7,.2,1);
+  --j-ease-out: cubic-bezier(.16,1,.3,1);
+  --j-t-wake: 300ms;      /* 200–400 */
+  --j-t-panel: 450ms;     /* 350–600 */
+  --j-t-task: 600ms;      /* 400–800 */
+  --j-t-return: 650ms;    /* 500–800 */
+  --j-t-micro: 160ms;
+
+  /* ---- shell layout */
+  --j-shell-pad-x: 28px;
+  --j-shell-top: 104px;     /* below brand + inline time row */
+  --j-shell-bottom: 112px;  /* above dock + lower status level */
+  --j-z-shell: 20; --j-z-panel: 30; --j-z-overlay: 80;
+}
+
+/* functional palettes (Brand Guidelines p.4). Comparison and file retrieval inherit the active task palette;
+   compact/orb inherit the foreground state; alerts use semantic colours only. */
+[data-j-task=conversation] { --j-acc-1:#4598FF; --j-acc-2:#64D8F2; --j-acc-3:#8B7CEB; }
+[data-j-task=dashboard]    { --j-acc-1:#36C8BB; --j-acc-2:#6799EB; --j-acc-3:#A494DD; }
+[data-j-task=command]      { --j-acc-1:#39C7F4; --j-acc-2:#7161EB; --j-acc-3:#36CFA7; }
+[data-j-task=research]     { --j-acc-1:#A38BFA; --j-acc-2:#398DEB; --j-acc-3:#56D8D4; }
+[data-j-task=creative]     { --j-acc-1:#F6AD75; --j-acc-2:#AA70E8; --j-acc-3:#6BBBD9; }
+[data-j-task=diagnostics]  { --j-acc-1:#4CD6AC; --j-acc-2:#348BD9; --j-acc-3:#B6D879; }
+[data-j-task=workflow]     { --j-acc-1:#EAC16C; --j-acc-2:#487EEA; --j-acc-3:#43CDB2; }
+[data-j-task=communication]{ --j-acc-1:#5FB5F4; --j-acc-2:#8C9FEA; --j-acc-3:#4EC5B6; }
+[data-j-task=knowledge]    { --j-acc-1:#B78BF0; --j-acc-2:#5269D9; --j-acc-3:#E19BD1; }
+
+/* reduced motion: every transition and animation that uses the motion tokens collapses */
+@media (prefers-reduced-motion: reduce){
+  :root{ --j-t-wake:0ms; --j-t-panel:0ms; --j-t-task:0ms; --j-t-return:0ms; --j-t-micro:0ms; }
+}
+:root[data-j-reduced]{ --j-t-wake:0ms; --j-t-panel:0ms; --j-t-task:0ms; --j-t-return:0ms; --j-t-micro:0ms; }

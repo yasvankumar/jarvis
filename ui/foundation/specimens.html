@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!-- Developer specimen sheet for the V4 shared primitives. NOT part of the app and never shown to the owner as live
+     data: every value below is sample content, labelled as such. Used to check tokens against the Command Centre. -->
+<html lang="en"><head><meta charset="utf-8"><title>JARVIS foundation specimens</title>
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="components.css">
+<style>
+  html,body{margin:0;height:100%;background:var(--j-bg-base);color:var(--j-text);font:14px/1.5 var(--j-font-body)}
+  body{background:radial-gradient(120% 70% at 50% 115%,var(--j-bg-transition),transparent 60%),var(--j-bg-base)}
+  .brand{position:fixed;left:28px;top:18px}.brand b{display:block;font:600 16px var(--j-font-head);letter-spacing:.2em}.brand span{font:400 11px var(--j-font-body);color:var(--j-text-2)}
+  .note{position:fixed;left:50%;bottom:58px;transform:translateX(-50%);font:500 10.5px var(--j-font-mono);letter-spacing:.12em;color:var(--j-warn);text-transform:uppercase}
+  .dock{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);height:48px;width:170px;border-radius:99px;border:1px solid var(--j-border);background:var(--j-glass)}
+</style></head>
+<body data-j-task="command">
+<div class="brand"><b>J.A.R.V.I.S.</b><span>Personal Intelligence System</span></div>
+<div class="note">Component specimens · sample content, not live data</div>
+<div class="dock" aria-hidden="true"></div>
+<script src="shell.js"></script>
+<script>
+const U = JF.ui, E = U.el;
+const L = E('div', 'j-layout'); L.dataset.cols = '3';
+const c1 = E('div', 'j-col'), c2 = E('div', 'j-col'), c3 = E('div', 'j-col');
+c1.append(
+  U.panel({icon: 'activity', title: 'Panel heading', badge: {text: 'Sample', s: 'unknown'}, body: [
+    U.rows([{icon: 'search', text: 'Row with metadata', meta: '2 min ago'}, {icon: 'layers', text: 'Row with status', badge: {text: 'Healthy', s: 'ok'}},
+            {icon: 'file', text: 'Row needing attention', badge: {text: 'Approval', s: 'warn'}}])]}),
+  U.panel({icon: 'activity', title: 'Chart + gauges', body: [
+    U.chart([{label: 'Mon', value: 3}, {label: 'Tue', value: 5}, {label: 'Wed', value: 4}, {label: 'Thu', value: 7}, {label: 'Fri', value: 6}], {label: 'Sample series'}),
+    (() => { const r = E('div'); r.style.cssText = 'display:flex;gap:18px'; r.append(U.gauge(42, 'Sample'), U.gauge(null, 'Unavailable sensor')); return r; })()]}));
+c2.append(
+  U.panel({icon: 'layers', title: 'Workflow stages', meta: 'states only', body: [
+    U.stages([{name: 'Understand', status: 'complete'}, {name: 'Research', status: 'running'}, {name: 'Prepare', status: 'blocked'}, {name: 'Review', status: 'failed'}, {name: 'Deliver', status: 'pending'}], {selected: 1})]}),
+  U.panel({icon: 'clock', title: 'Progress', active: true, body: [E('p', 'j-text-2', 'Known value'), U.progress(64, 'Known'), E('p', 'j-text-2', 'Unknown value → indeterminate, never a made-up number'), U.progress(null, 'Unknown')]}));
+const sp = U.spatial([{eyebrow: 'Category', title: 'Visitor experience'}, {eyebrow: 'Category', title: 'Technology'}, {eyebrow: 'Category', title: 'Event intelligence'}, {eyebrow: 'Category', title: 'Market trends'}], {index: 1});
+sp.el.style.height = '220px';
+c3.append(U.ctxPanel({icon: 'search', title: 'Spatial card path (Research only)', body: [sp.el, sp.categories]}),
+  U.panel({icon: 'shield', title: 'Status strip', body: [U.statusStrip([{label: 'Assistant', value: 'Available', s: 'ok'}, {label: 'Mic', value: 'Active', s: 'ok'}, {label: 'Speaker', value: 'Not set up', s: 'unknown'}])]}));
+c3.lastChild.querySelector('.j-status').style.position = 'static';
+L.append(c1, c2, c3);
+JF.shell.mount({task: 'command', title: 'Component specimens', inline: {time: '11:04 PM', date: 'Thu, Nov 26', weather: '23° · Clear'}, body: L});
+if (location.hash === '#permission') JF.ui.permission({title: 'Send campaign review email?', action: 'Send email', target: 'Sample recipient', scope: 'One message, one attachment',
+  consequences: 'Leaves your computer; cannot be unsent', preview: 'Sample: Campaign_V03.png', risk: 'consequential'}, {onReview: () => {}});
+</script></body></html>

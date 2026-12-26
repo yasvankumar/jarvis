@@ -1,0 +1,12 @@
+.env
+.venv/
+__pycache__/
+config.json
+data/
+state/
+backups/
+reports/
+review/
+jarvis_source_review/
+my_style/
+*.log
